@@ -1,0 +1,23 @@
+version: '3.7'
+
+services:
+  temporal:
+    image: temporalio/auto-setup:latest
+    container_name: temporal
+    ports:
+      - "7233:7233"
+      - "8080:8080"
+    environment:
+      TEMPORAL_BROADCAST_ADDRESS: "temporal"
+    depends_on:
+      - temporal-postgres
+
+  temporal-postgres:
+    image: postgres:15
+    container_name: temporal-postgres
+    environment:
+      POSTGRES_USER: temporal
+      POSTGRES_PASSWORD: temporal
+      POSTGRES_DB: temporal
+    ports:
+      - "5432:5432"

@@ -2,6 +2,7 @@
 import { Controller, Post, Patch, Param, Body, Get } from '@nestjs/common';
 import { ApiTags, ApiBody, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { WorkflowsService } from './workflows.service';
+import { TasksDto } from 'src/dto/task.dto';
 
 @ApiTags('Workflows')
 @Controller('workflows')
@@ -9,22 +10,10 @@ export class WorkflowsController {
   constructor(private readonly workflowsService: WorkflowsService) {}
 
   @Post()
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        tasks: {
-          type: 'array',
-          items: { type: 'string' },
-          example: ['task-A', 'task-B', 'task-C'],
-        },
-      },
-      required: ['tasks'],
-    },
-  })
+  @ApiBody({ type: TasksDto })
   @ApiResponse({ status: 201, description: 'Workflow started successfully' })
-  async startWorkflow(@Body('tasks') tasks: string[]) {
-    return await this.workflowsService.startWorkflow(tasks);
+  async startWorkflow(@Body() dto: TasksDto) {
+    return await this.workflowsService.startWorkflow(dto.tasks);
   }
 
   @Patch(':id/complete')
